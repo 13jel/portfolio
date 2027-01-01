@@ -19,7 +19,7 @@ export const profile = {
   bio: [
     "I'm a fullstack developer in the making, currently studying at Medieinstitutet. I'm drawn to the intersection of technical craft and human experience - writing code that doesn't just function, but feels intuitive and welcoming to everyone who uses it.",
     "Accessibility is at the heart of how I think about design and development. I believe that technology should be inclusive and empowering, and I strive to create digital experiences that are not only functional but also welcoming to all users. Whether it's through semantic HTML, thoughtful ARIA attributes, or ensuring keyboard navigability, I am committed to making the web a more accessible place for everyone.",
-    "That same attention to detail carries into the visual side of what I build. From wireframes and design systems to hand-drawn pixel art and illustration, I like being part of a project from its first sketch to its last line of code . and I think that range makes me a better developer, not a distraction from being one.",
+    "That same attention to detail carries into the visual side of what I build. From wireframes and design systems to hand-drawn pixel art and illustration, I like being part of a project from its first sketch to its last line of code, and I think that range makes me a better developer, not a distraction from being one.",
   ],
 };
 
@@ -31,6 +31,15 @@ export const projects = [
     live: "https://mindra-app.vercel.app/today",
     repo: "https://github.com/13jel/mindra.app.git",
     stack: ["Next.js", "Supabase", "TypeScript", "CSS", "HTML"],
+    featured: true,
+  },
+  {
+    name: "13jel",
+    blurb: "13jel - A Shopify store for my own hand-drawn seamless patterns, with a custom-built theme and a separate Node/Express app that handles license keys, secure digital delivery, batch editing and logging. Store password: loldow",
+    live: "https://13jel.myshopify.com",
+    repo: "https://github.com/13jel/13jel-theme",
+    repoApp: "https://github.com/13jel/13jel-studio",
+    stack: ["Shopify", "Liquid", "JavaScript", "Node.js", "Express", "Supabase", "Resend", "Vercel", "CSS", "HTML"],
     featured: true,
   },
   {
@@ -84,7 +93,7 @@ export const projects = [
 ];
 // Group your skills however you like. Add or remove categories freely.
 export const skills = [
-  { group: "Frontend", items: ["React", "Vite", "Next.js", "TypeScript", "Tailwind CSS", "Vue", "HTML5 Canvas API"] },
+  { group: "Frontend", items: ["React", "Vite", "Next.js", "TypeScript", "Tailwind CSS", "Vue", "HTML5 Canvas API", "Shopify", "Liquid"] },
   { group: "Backend", items: ["Node.js", "Express", "TypeScript", "Python", "REST", "GraphQL", "PHP"] },
   { group: "Data", items: ["PostgreSQL", "MongoDB", "Supabase", "Row Level Security", "Redis", "Prisma", "Neon"] },
   { group: "Tooling", items: ["Git", "GitHub","Vercel", "Render", "CI/CD", "Postman", "VS Code", "Docker", "pgAdmin"] },

@@ -57,7 +57,10 @@ export default function App() {
             <article key={p.name} className="proj proj-feat">
               <div className="proj-top">
                 <h3>{p.name}</h3>
-                {p.repo && <a className="proj-repo" href={p.repo} target="_blank" rel="noreferrer">code</a>}
+                <div style={{ display: "flex", gap: "0.75rem", flexShrink: 0 }}>
+                  {p.repo && <a className="proj-repo" href={p.repo} target="_blank" rel="noreferrer">code</a>}
+                  {p.repoApp && <a className="proj-repo" href={p.repoApp} target="_blank" rel="noreferrer">app code</a>}
+                </div>
               </div>
               <p className="proj-blurb">{p.blurb}</p>
               <ul className="stack">
@@ -86,6 +89,7 @@ export default function App() {
                 <div className="proj-row-links">
                   {p.live && <a href={p.live} target="_blank" rel="noreferrer">live <ArrowOut /></a>}
                   {p.repo && <a href={p.repo} target="_blank" rel="noreferrer">code</a>}
+                  {p.repoApp && <a href={p.repoApp} target="_blank" rel="noreferrer">app code</a>}
                 </div>
               </article>
             ))}
