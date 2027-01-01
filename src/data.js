@@ -52,7 +52,7 @@ export const projects = [
   },
   {
     name: "Pizza Arcade",
-    blurb: "Group project building a subscription-tiered pizza delivery arcade game, where I worked across the stack - from wireframes, styleguide and CSS design tokens to building the scoreboard, profile pages, auth context and tier-gated access logic.",
+    blurb: "Group project building a subscription-tiered pizza delivery arcade game, where I worked across the stack - from wireframes, hand-drawn icons andsprites, styleguide and CSS design tokens to building the scoreboard, profile pages, auth context and tier-gated access logic.",
     live: "https://game-monetization.vercel.app/",
     repo: "https://github.com/niloscar/game-monetization",
     stack: ["TypeScript", "CSS"],
