@@ -54,17 +54,23 @@ export function getMoreRepos(github, projects) {
 
 export function RepoList({ repos }) {
   return (
-    <ul className="gh-list">
-      {repos.map((repo) => (
-        <li key={repo.fullName}>
-          <a className="gh-name" href={repo.url} target="_blank" rel="noreferrer">{repo.name}</a>
-          {repo.description && <p className="gh-desc">{repo.description}</p>}
-          <p className="gh-meta">
-            {repo.language && <span className="gh-lang">{repo.language}</span>}
-            <Updated date={repo.pushedAt} />
-          </p>
-        </li>
-      ))}
-    </ul>
+    <>
+      <ul className="gh-list">
+        {repos.map((repo) => (
+          <li key={repo.fullName}>
+            <a className="gh-name" href={repo.url} target="_blank" rel="noreferrer">{repo.name}</a>
+            {repo.description && <p className="gh-desc">{repo.description}</p>}
+            <p className="gh-meta">
+              {repo.language && <span className="gh-lang">{repo.language}</span>}
+              <Updated date={repo.pushedAt} />
+            </p>
+          </li>
+        ))}
+      </ul>
+      <p className="gh-credit">
+        <img src="/github-mark-white.svg" alt="" width="16" height="16" />
+        Live data from the GitHub API
+      </p>
+    </>
   );
 }

@@ -20,6 +20,11 @@
 .gh-desc { font-size: 14px; line-height: 1.5; color: var(--text-dim); margin-top: 4px; }
 .gh-list .gh-meta { margin-top: 8px; }
 
+.gh-credit {
+  display: flex; align-items: center; gap: 8px;
+  margin-top: 18px; font-size: 12px; color: var(--text-dim);
+}
+
 @media (max-width: 720px) {
   .gh-list { grid-template-columns: 1fr; }
 }
