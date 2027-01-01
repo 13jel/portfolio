@@ -44,7 +44,7 @@ export const projects = [
   },
   {
     name: "The Rooted Pages",
-    blurb: "The Rooted Pages - An individually built fullstack e-commerce platform with admin panel, role-based auth, and database-backed cart and orders.",
+    blurb: "The Rooted Pages - An individually built fullstack e-commerce platform with admin panel, database-backed cart and orders, Google login for customers, and GitHub login for admins, who can create GitHub issues straight from the admin panel.",
     live: "https://the-rooted-pages.vercel.app/",
     repo: "https://github.com/13jel/trp-backend.git",
     stack: ["React", "Vite", "Express", "TypeScript", "Supabase", "Vercel", "Render", "CSS", "HTML"],
