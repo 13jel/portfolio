@@ -51,20 +51,20 @@ export const projects = [
     featured: true,
   },
   {
-    name: "Contact List",
-    blurb: "Individual school project where I built a contact list app.",
-    live: "https://contactlist-beryl.vercel.app/",
-    repo: "https://github.com/13jel/contact.list",
-    stack: ["JavaScript", "CSS", "HTML"],
-    featured: true,
-  },
-  {
     name: "Pizza Arcade",
     blurb: "Group project building a subscription-tiered pizza delivery arcade game, where I worked across the stack - from wireframes, styleguide and CSS design tokens to building the scoreboard, profile pages, auth context and tier-gated access logic.",
     live: "https://game-monetization.vercel.app/",
     repo: "https://github.com/niloscar/game-monetization",
     stack: ["TypeScript", "CSS"],
     featured: true,
+  },
+  {
+    name: "Contact List",
+    blurb: "Individual school project where I built a contact list app.",
+    live: "https://contactlist-beryl.vercel.app/",
+    repo: "https://github.com/13jel/contact.list",
+    stack: ["JavaScript", "CSS", "HTML"],
+    featured: false, // featured projects show larger, at the top
   },
   {
     name: "Receptsamlingen",
