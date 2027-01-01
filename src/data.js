@@ -130,11 +130,11 @@ export const education = [
   {
     school: "Linköping University, LiU",
     detail: "Cyber Security – Fundamentals and Awareness",
-    period: "2026",
+    period: "Summer 2026",
   },  {
     school: "Linköping University, LiU",
     detail: "Elements of AI",
-    period: "2025",
+    period: "Summer 2025",
   },  {
     school: "Mid Sweden University, MIUN",
     detail: "Degree of Bachelor of Science with a major in Occupational Health Science",
