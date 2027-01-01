@@ -1,0 +1,25 @@
+/* ---------- GITHUB ---------- */
+.gh-meta {
+  display: flex; flex-wrap: wrap; gap: 4px 14px;
+  font-size: 12px; letter-spacing: 0.02em; color: var(--text-dim);
+}
+.gh-lang { display: inline-flex; align-items: center; gap: 7px; }
+.gh-lang::before {
+  content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent-soft);
+}
+.proj-feat .gh-meta { margin-bottom: 16px; }
+.proj-row .gh-meta { font-size: 12px; margin: 10px 0 0; }
+
+.gh-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; }
+.gh-list li { padding: 16px 0; border-top: 1px solid var(--line); min-width: 0; }
+.gh-name {
+  font-family: var(--serif); font-weight: 600; font-size: 17px;
+  overflow-wrap: anywhere; transition: color .2s;
+}
+.gh-name:hover { color: var(--accent); }
+.gh-desc { font-size: 14px; line-height: 1.5; color: var(--text-dim); margin-top: 4px; }
+.gh-list .gh-meta { margin-top: 8px; }
+
+@media (max-width: 720px) {
+  .gh-list { grid-template-columns: 1fr; }
+}

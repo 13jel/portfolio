@@ -1,4 +1,6 @@
 import { profile, projects, skills, experience, education } from "./data";
+import { useGithub } from "./useGithub";
+import { RepoMeta, RepoList, getMoreRepos } from "./Github";
 import "./App.css";
 
 const ArrowOut = () => (
@@ -19,6 +21,13 @@ function Section({ id, label, children, delay = 0 }) {
 export default function App() {
   const featured = projects.filter((p) => p.featured);
   const rest = projects.filter((p) => !p.featured);
+
+  const github = useGithub(profile.links.github, projects);
+  const moreRepos = getMoreRepos(github, projects);
+
+  // The GitHub section only shows when there is something in it, so the numbers are counted.
+  const order = ["about", "work", moreRepos.length > 0 && "github", "experience", "skills", "education"].filter(Boolean);
+  const label = (id, text) => `${String(order.indexOf(id) + 1).padStart(2, "0")} / ${text}`;
 
   return (
     <div className="wrap">
@@ -45,13 +54,13 @@ export default function App() {
         )}
       </header>
 
-      <Section id="about" label="01 / about" delay={0.1}>
+      <Section id="about" label={label("about", "about")} delay={0.1}>
         {profile.bio.map((line, i) => (
           <p key={i} className="bio-line">{line}</p>
         ))}
       </Section>
 
-      <Section id="work" label="02 / selected work" delay={0.15}>
+      <Section id="work" label={label("work", "selected work")} delay={0.15}>
         <div className="proj-grid">
           {featured.map((p) => (
             <article key={p.name} className="proj proj-feat">
@@ -66,6 +75,7 @@ export default function App() {
               <ul className="stack">
                 {p.stack.map((s) => <li key={s}>{s}</li>)}
               </ul>
+              <RepoMeta project={p} github={github} />
               {p.live && (
                 <a className="proj-live" href={p.live} target="_blank" rel="noreferrer">
                   view live <ArrowOut />
@@ -85,6 +95,7 @@ export default function App() {
                   <ul className="stack stack-sm">
                     {p.stack.map((s) => <li key={s}>{s}</li>)}
                   </ul>
+                  <RepoMeta project={p} github={github} />
                 </div>
                 <div className="proj-row-links">
                   {p.live && <a href={p.live} target="_blank" rel="noreferrer">live <ArrowOut /></a>}
@@ -97,7 +108,13 @@ export default function App() {
         )}
       </Section>
 
-      <Section id="experience" label="03 / experience" delay={0.2}>
+      {moreRepos.length > 0 && (
+        <Section id="github" label={label("github", "more on github")}>
+          <RepoList repos={moreRepos} />
+        </Section>
+      )}
+
+      <Section id="experience" label={label("experience", "experience")} delay={0.2}>
         {experience.map((job, i) => (
           <div key={i} className="job">
             <div className="job-head">
@@ -114,7 +131,7 @@ export default function App() {
         ))}
       </Section>
 
-      <Section id="skills" label="04 / skills" delay={0.25}>
+      <Section id="skills" label={label("skills", "skills")} delay={0.25}>
         <div className="skills-grid">
           {skills.map((cat) => (
             <div key={cat.group} className="skill-cat">
@@ -125,7 +142,7 @@ export default function App() {
         </div>
       </Section>
 
-      <Section id="education" label="05 / education" delay={0.3}>
+      <Section id="education" label={label("education", "education")} delay={0.3}>
         {education.map((e, i) => (
           <div key={i} className="job">
             <div className="job-head">
