@@ -92,6 +92,17 @@ src/
 public/           Images
 ```
 
+## License
+
+The code is released under the [MIT License](LICENSE). You are welcome to use it for your own portfolio, as long as you keep the license text.
+
+**The license does not cover my personal content:**
+
+- The photo and other images in `public/`
+- The texts in `src/data.js`, such as my bio, experience and project descriptions
+
+Please replace these with your own before you publish your site. The GitHub logo belongs to GitHub and follows [their guidelines](https://github.com/logos).
+
 ## Contact
 
 - [LinkedIn](https://www.linkedin.com/in/juliaelindstrom)
