@@ -2,6 +2,7 @@ import { profile, projects, skills, experience, education } from "./data";
 import { useGithub } from "./useGithub";
 import { RepoMeta, RepoList, getMoreRepos } from "./Github";
 import "./App.css";
+import ThemePicker from "./ThemePicker"; // Keep after App.css
 
 const ArrowOut = () => (
   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4">
@@ -160,6 +161,8 @@ export default function App() {
         <span className="foot-copy">© {new Date().getFullYear()} {profile.name}</span>
         <a href={`mailto:${profile.email}`}>{profile.email} <ArrowOut /></a>
       </footer>
+
+      <ThemePicker />
     </div>
   );
 }

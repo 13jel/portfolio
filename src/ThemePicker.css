@@ -1,0 +1,47 @@
+/* The pulsing dot follows the accent color. Replaces "pulse" in App.css. */
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 50%, transparent); }
+  70% { box-shadow: 0 0 0 8px transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+
+/* ---------- THEME PICKER ----------
+   Fixed colors, so the panel is readable even if the chosen theme isn't. */
+.tp {
+  position: fixed; right: 16px; bottom: 16px; z-index: 50;
+  display: flex; flex-direction: column; align-items: flex-end; gap: 10px;
+  font: 13px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; color: #f2f2f2;
+}
+.tp-panel {
+  width: min(310px, calc(100vw - 32px)); max-height: calc(100vh - 90px); overflow-y: auto;
+  display: grid; gap: 16px; padding: 18px;
+  background: #1d1d20; border: 1px solid #55555c; border-radius: 10px;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+}
+.tp fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.tp legend { padding: 0; margin-bottom: 8px; font-weight: 600; }
+.tp button, .tp select {
+  font: inherit; color: inherit; cursor: pointer;
+  background: #2c2c31; border: 1px solid #77777f; border-radius: 6px; padding: 7px 10px;
+}
+.tp button:hover { background: #3a3a41; }
+.tp :is(button, select, input):focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.tp-presets { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.tp-presets button { display: flex; align-items: center; gap: 8px; }
+.tp-presets button[aria-pressed="true"] { border-color: #fff; box-shadow: inset 0 0 0 1px #fff; }
+.tp-dot { width: 16px; height: 16px; border-radius: 50%; border: 1px solid #99999f; flex-shrink: 0; }
+.tp-colors { display: flex; justify-content: space-between; gap: 8px; }
+.tp-colors label { display: grid; justify-items: center; gap: 5px; }
+.tp-colors input { width: 72px; height: 34px; padding: 2px; border: 1px solid #77777f; border-radius: 6px; background: #2c2c31; cursor: pointer; }
+.tp-font { display: flex; justify-content: space-between; align-items: center; font-weight: 600; }
+.tp-font select { font-weight: 400; }
+.tp p { margin: 0; }
+.tp-warning { color: #ffc46b; }
+.tp-code {
+  display: block; padding: 10px; border-radius: 6px; background: #111113; color: #d6d6da;
+  font: 11px/1.5 ui-monospace, Consolas, monospace; overflow-wrap: anywhere; user-select: all;
+}
+.tp .tp-copy, .tp .tp-toggle { background: #f2f2f2; color: #1d1d20; border-color: #1d1d20; font-weight: 600; }
+.tp .tp-copy:hover, .tp .tp-toggle:hover { background: #fff; }
+.tp-toggle { box-shadow: 0 4px 16px rgba(0,0,0,0.35); }
+.tp-message:empty { display: none; }

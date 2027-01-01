@@ -10,7 +10,8 @@ My portfolio and CV as a single-page React app. It presents my projects with lin
 - **Live GitHub data:** main language and latest update for each project
 - **"More on GitHub":** my most recently updated public repos that aren't already shown as projects
 - **About, experience, skills and education** on the same page
-- **Responsive dark design** for mobile and desktop
+- **Theme picker** for changing colors and heading font, with a contrast check
+- **Responsive design** for mobile and desktop
 
 ## Tech
 
@@ -62,6 +63,17 @@ All text, projects and links are in `src/data.js`. A project looks like this:
 }
 ```
 
+## Make it your own
+
+1. Run `npm run dev` and press **Customize** in the corner.
+2. Choose a color theme, or pick your own background, text and accent color. All other shades are calculated from those three.
+3. Choose a heading font.
+4. Press **Copy theme** and replace the `export const theme` line in `src/theme.js`.
+
+The panel warns you if the text gets hard to read, based on the WCAG AA contrast level of 4.5:1. Regular visitors never see the panel. To try it on the published site, add `?customize` to the address.
+
+Then replace the content in `src/data.js` and the images in `public/` with your own. The GitHub data follows the GitHub link in your profile.
+
 ## Files
 
 ```
@@ -72,7 +84,11 @@ src/
   useGithub.js    Fetches and caches data from the GitHub API
   Github.jsx      Components that show the GitHub data
   Github.css      Styling for the GitHub parts
-  index.css       Theme colors and fonts
+  theme.js        Your chosen theme
+  themeTools.js   Color themes, fonts and contrast check
+  ThemePicker.jsx The panel for choosing a theme
+  ThemePicker.css Styling for the panel
+  index.css       Original colors and fonts
 public/           Images
 ```
 
