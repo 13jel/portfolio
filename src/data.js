@@ -60,7 +60,7 @@ export const projects = [
   },
   {
     name: "Contact List",
-    blurb: "Individual school project where I built a contact list app.",
+    blurb: "An individual school project: a contact list in vanilla JavaScript with search, favorites, inline editing and notes, all saved in local storage. I had fun with the details: dark and light mode, gradient avatars with a heart that changes color by initial, shimmering favorite stars, a shake when something is missing, and a test list generator full of silly notes.",
     live: "https://contactlist-beryl.vercel.app/",
     repo: "https://github.com/13jel/contact.list",
     stack: ["JavaScript", "CSS", "HTML"],
@@ -76,7 +76,7 @@ export const projects = [
   },
   {
     name: "Meal Explorer",
-    blurb: "Individual school project where I built a meal explorer app.",
+    blurb: "An individual school project: browse meals from A to Z and open any of them for ingredients, instructions and a video link. Built in vanilla JavaScript on TheMealDB's open API, with clear loading and error messages and a responsive dark design.",
     live: "https://mealexplorer-one.vercel.app/",   // deployed link
     repo: "https://github.com/13jel/meal.explorer", // optional
     stack: ["JavaScript", "CSS", "HTML"],
