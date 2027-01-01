@@ -1,23 +1,83 @@
-# Digital CV
+# Julia Lindström – Portfolio
 
-A single-page React (Vite) CV/portfolio for a fullstack developer.
+My portfolio and CV as a single-page React app. It presents my projects with links to the live sites and the code, and shows live data about each repo from the GitHub API.
 
-## Edit your content
-Everything you change lives in **`src/data.js`** — name, bio, projects, skills,
-experience, education. You don't need to touch any other file. Each project's
-`live` field is the deployed link a recruiter clicks. Set `featured: true` to
-show a project as a large card at the top.
+**Live:** [cv-julialindstrom.vercel.app](https://cv-julialindstrom.vercel.app)
 
-## Run locally
+## Features
+
+- **Project cards** with a description, tech stack, live link and code links
+- **Live GitHub data:** main language and latest update for each project
+- **"More on GitHub":** my most recently updated public repos that aren't already shown as projects
+- **About, experience, skills and education** on the same page
+- **Responsive dark design** for mobile and desktop
+
+## Tech
+
+| Part | Used for |
+|---|---|
+| React | Components and rendering |
+| Vite | Development server and build |
+| CSS | Grid, flexbox, custom properties and animations |
+| GitHub REST API | Live repo data |
+| Vercel | Deployment |
+
+## How the GitHub integration works
+
+1. `useGithub.js` fetches my public repos from `GET /users/{username}/repos`.
+2. Group projects live on other accounts, so they are fetched one by one from `GET /repos/{owner}/{repo}`.
+3. Each project in `data.js` is matched with its repo through the GitHub link.
+4. `Github.jsx` shows the result on the project cards and in the "more on github" section.
+
+A few choices behind it:
+
+- **No token.** Everything in the frontend is visible to visitors, so the site only uses public data.
+- **Caching.** GitHub allows 60 requests per hour and IP address without a token. The result is saved in `localStorage` for one hour to stay within that.
+- **It works without GitHub.** If the API can't be reached, the page shows older saved data, or just leaves the GitHub parts out.
+
+## Getting started
+
 ```bash
+git clone https://github.com/13jel/portfolio.git
+cd portfolio
 npm install
 npm run dev
 ```
 
-## Deploy to Vercel
-1. Push this folder to a GitHub repo.
-2. Go to vercel.com → New Project → import the repo.
-3. Vercel auto-detects Vite. Keep the defaults (build: `npm run build`, output: `dist`).
-4. Deploy. You'll get a live URL like `your-name.vercel.app`.
+Build for production with `npm run build`.
 
-Alternatively, with the Vercel CLI: `npm i -g vercel` then `vercel` in this folder.
+## Editing the content
+
+All text, projects and links are in `src/data.js`. A project looks like this:
+
+```js
+{
+  name: "Project name",
+  blurb: "Short description.",
+  live: "https://example.com",                 // optional
+  repo: "https://github.com/user/repo",        // optional
+  repoApp: "https://github.com/user/app-repo", // optional, for projects with two repos
+  stack: ["React", "CSS"],
+  featured: true,                              // larger card at the top
+}
+```
+
+## Files
+
+```
+src/
+  App.jsx         The page and its sections
+  App.css         Layout and styling
+  data.js         All content
+  useGithub.js    Fetches and caches data from the GitHub API
+  Github.jsx      Components that show the GitHub data
+  Github.css      Styling for the GitHub parts
+  index.css       Theme colors and fonts
+public/           Images
+```
+
+## Contact
+
+- [LinkedIn](https://www.linkedin.com/in/juliaelindstrom)
+- [GitHub](https://github.com/13jel)
+- juliaelindstrom@outlook.com
