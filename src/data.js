@@ -19,7 +19,7 @@ export const profile = {
   bio: [
     "I'm a fullstack developer in the making, currently studying at Medieinstitutet. I'm drawn to the intersection of technical craft and human experience - writing code that doesn't just function, but feels intuitive and welcoming to everyone who uses it.",
     "Accessibility is at the heart of how I think about design and development. I believe that technology should be inclusive and empowering, and I strive to create digital experiences that are not only functional but also welcoming to all users. Whether it's through semantic HTML, thoughtful ARIA attributes, or ensuring keyboard navigability, I am committed to making the web a more accessible place for everyone.",
-    "That same attention to detail carries into the visual side of what I build. From wireframes and design systems to hand-drawn pixel art and illustration, I like being part of a project from its first sketch to its last line of code, and I think that range makes me a better developer, not a distraction from being one.",
+    "That same attention to detail carries into the visual side of what I build. From wireframes and design systems to hand-drawn pixel art and illustration, I like being part of a project from its first sketch to its last line of code, and I think that range makes me a better developer, not a distraction from being one. The icons, illustrations and patterns in my own projects are all drawn by me.",
   ],
 };
 
@@ -97,7 +97,7 @@ export const skills = [
   { group: "Backend", items: ["Node.js", "Express", "TypeScript", "Python", "REST", "GraphQL", "PHP"] },
   { group: "Data", items: ["PostgreSQL", "MongoDB", "Supabase", "Row Level Security", "Redis", "Prisma", "Neon"] },
   { group: "Tooling", items: ["Git", "GitHub","Vercel", "Render", "CI/CD", "Postman", "VS Code", "Docker", "pgAdmin"] },
-  { group: "Graphics", items: ["Canvas", "Sprite Animations", "Procreate", "Seamless patterns", "Illustrations", "Adobe"] },
+  { group: "Design & Illustration", items: ["Custom icons", "Hand-drawn illustrations", "Pixel art", "Sprite animations", "Seamless patterns", "UI design", "Wireframes", "Procreate", "Adobe"] },
   { group: "Process & Collaboration", items: ["Technical writing", "Agile", "Scrum", "Jira", "Code Review", "Cross-functional Collaboration"] },
 ];
 
